@@ -1,0 +1,22 @@
+{
+  "agent_name": "Chat Support Agent",
+  "agent_id": "698e0ea6f6c5f9fbd0bf0520",
+  "description": "Handles text-based customer inquiries, searches knowledge base to provide accurate answers, maintains conversation context for follow-up questions",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "answer": "string",
+      "confidence": "string",
+      "sources_used": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "answer": "The helpful response to the customer's question",
+      "confidence": "Confidence level based on knowledge base match",
+      "sources_used": "Brief note about information sources used"
+    }
+  }
+}

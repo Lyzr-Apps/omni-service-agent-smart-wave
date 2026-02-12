@@ -1,0 +1,99 @@
+{
+  "workflow": {
+    "name": "Omni-Channel Customer Service Hub",
+    "description": "Multi-channel customer support system with shared knowledge base for both chat and voice interactions",
+    "pattern": "Independent Agents",
+    "agents": [
+      {
+        "id": "chat_support_agent",
+        "agent_id": "698e0ea6f6c5f9fbd0bf0520",
+        "name": "Chat Support Agent",
+        "type": "text",
+        "description": "Handles text-based customer inquiries with knowledge base",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "has_knowledge_base": true,
+        "rag_id": "698e0e979cd132f4b7b4d5ec",
+        "rag_name": "customersupportknowledgebase5p2w",
+        "trigger": "Start Chat button",
+        "response_schema_file": "response_schemas/chat_support_agent_response.json"
+      },
+      {
+        "id": "voice_support_agent",
+        "agent_id": "698e0edb48eff0badfdf1aa9",
+        "name": "Voice Support Agent",
+        "type": "voice",
+        "description": "Conducts voice conversations with customers using knowledge base",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 1,
+        "has_knowledge_base": true,
+        "rag_id": "698e0e979cd132f4b7b4d5ec",
+        "rag_name": "customersupportknowledgebase5p2w",
+        "voice_config": {
+          "mode": "inbound",
+          "voice": "alloy",
+          "language": "en"
+        },
+        "trigger": "Start Call button",
+        "response_schema_file": "response_schemas/voice_support_agent_response.json"
+      }
+    ],
+    "knowledge_bases": [
+      {
+        "rag_id": "698e0e979cd132f4b7b4d5ec",
+        "rag_name": "customersupportknowledgebase5p2w",
+        "name": "Customer Support Knowledge Base",
+        "description": "Shared knowledge base for both chat and voice customer support agents",
+        "used_by_agents": ["698e0ea6f6c5f9fbd0bf0520", "698e0edb48eff0badfdf1aa9"]
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Customer Arrival",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "chat_support_agent",
+      "type": "Agent",
+      "label": "Chat Support Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "voice_support_agent",
+      "type": "Agent",
+      "label": "Voice Support Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Support Response",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "chat_support_agent"
+    },
+    {
+      "source": "input_node",
+      "target": "voice_support_agent"
+    },
+    {
+      "source": "chat_support_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "voice_support_agent",
+      "target": "output_node"
+    }
+  ]
+}
